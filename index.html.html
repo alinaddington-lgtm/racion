@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рацион на месяц · Лина & Паша</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0d0b0a;
+      --surface-glass: rgba(255, 248, 240, 0.06);
+      --surface-glass-hover: rgba(255, 248, 240, 0.12);
+      --border-glass: rgba(255, 248, 240, 0.08);
+      --text-primary: #f5ede4;
+      --text-secondary: #c4b8ad;
+      --text-muted: #8a7f78;
+      
+      --amber: #d39f40;
+      --amber-dark: #d4885a;
+      --amber-light: #f5d4b8;
+      --terracotta: #c47a5a;
+      --terracotta-dark: #a85f42;
+      --sage: #7a9e8a;
+      --sage-dark: #5a7e6a;
+      --sage-light: #b5d0c0;
+      --warm-ivory: #f5ede4;
+      
+      --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
+      --shadow-glass-hover: 0 16px 48px rgba(0, 0, 0, 0.5);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      background-image: url(https://i.pinimg.com/control1/736x/67/4f/6c/674f6c6a4ad662868dd52dff39e89bff.jpg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-weight: 400;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 11, 10, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 28px 0 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== БОКОВАЯ НАВИГАЦИЯ ===== */
+    .nav-side {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 72px;
+      z-index: 100;
+      background: rgba(13, 11, 10, 0.85);
+      backdrop-filter: blur(20px) saturate(1.3);
+      -webkit-backdrop-filter: blur(20px) saturate(1.3);
+      border-right: 1px solid rgba(255, 248, 240, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 0 32px;
+      transition: 0.3s ease;
+    }
+
+    .nav-side:hover {
+      width: 200px;
+      background: rgba(13, 11, 10, 0.95);
+    }
+
+    .nav-side .logo-mini {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--amber);
+      margin-bottom: 32px;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.1em;
+      opacity: 0.6;
+      transition: 0.3s ease;
+    }
+
+    .nav-side:hover .logo-mini {
+      writing-mode: horizontal-tb;
+      opacity: 1;
+      font-size: 1.2rem;
+    }
+
+    .nav-side a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 400;
+      transition: 0.25s ease;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .nav-side a .nav-icon {
+      font-size: 1.2rem;
+      min-width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+      opacity: 0.5;
+    }
+
+    .nav-side a .nav-label {
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: 0.3s ease;
+    }
+
+    .nav-side:hover a .nav-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .nav-side a:hover {
+      background: rgba(232, 168, 124, 0.12);
+      color: var(--amber);
+    }
+
+    .nav-side a:hover .nav-icon {
+      opacity: 1;
+    }
+
+    .nav-side a.active {
+      color: var(--amber);
+      background: rgba(232, 168, 124, 0.08);
+    }
+
+    .nav-side a.active .nav-icon {
+      opacity: 1;
+    }
+
+    .nav-side a.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 2px;
+      background: var(--amber);
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-side { width: 56px; padding: 16px 0 20px; }
+      .nav-side:hover { width: 180px; }
+      .nav-side a { padding: 8px 10px; font-size: 0.7rem; }
+      .nav-side a .nav-icon { font-size: 1rem; min-width: 20px; }
+      .container { padding: 0 16px 0 68px; }
+      .nav-side .logo-mini { font-size: 1.2rem; margin-bottom: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-side { width: 48px; }
+      .nav-side:hover { width: 160px; }
+      .container { padding: 0 12px 0 58px; }
+    }
+
+    /* ===== ТИПОГРАФИКА ===== */
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', 'Georgia', serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    h1 {
+      font-size: 4.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--amber-light), var(--amber), var(--terracotta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h2 {
+      font-size: 3rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      color: var(--text-primary);
+    }
+
+    h2 .accent { color: var(--amber); }
+    h3 { font-size: 1.6rem; font-weight: 500; margin-bottom: 0.2rem; color: var(--text-primary); }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-top: 0.2rem;
+      font-weight: 300;
+    }
+
+    /* ===== SVG ИКОНКИ ===== */
+    .icon-svg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-svg svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-svg.sm { width: 0.9rem; height: 0.9rem; }
+    .icon-svg.md { width: 1.2rem; height: 1.2rem; }
+    .icon-svg.lg { width: 2rem; height: 2rem; }
+    .icon-svg.xl { width: 2.6rem; height: 2.6rem; }
+    .icon-svg.amber { color: var(--amber); }
+    .icon-svg.sage { color: var(--sage-light); }
+    .icon-svg.muted { color: var(--text-muted); }
+    .icon-svg.white { color: var(--text-primary); }
+
+    /* ===== НЕЙТРАЛЬНЫЕ ЭМОДЗИ ===== */
+    .emoji-icon {
+      font-size: 1.1rem;
+      opacity: 0.5;
+      display: inline-block;
+      line-height: 1;
+    }
+    .emoji-icon.md { font-size: 1.4rem; }
+    .emoji-icon.lg { font-size: 1.8rem; opacity: 0.6; }
+    .emoji-icon.xl { font-size: 2.4rem; opacity: 0.5; }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 60px 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glass {
+      background: rgba(255, 248, 240, 0.08);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid rgba(255, 248, 240, 0.15);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+      padding: 48px 56px;
+      transition: 0.4s ease;
+    }
+
+    .hero-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: overlay;
+    }
+
+    .hero-glass::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 60%;
+      height: 80%;
+      background: radial-gradient(ellipse at 30% 30%, rgba(255,255,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-glass > * { position: relative; z-index: 1; }
+    .hero-glass:hover {
+      background: rgba(255, 248, 240, 0.12);
+      border-color: rgba(255, 248, 240, 0.25);
+      box-shadow: 0 16px 64px rgba(0, 0, 0, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-text { flex: 1 1 400px; }
+    .hero-text .eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: rgba(232, 168, 124, 0.12);
+      padding: 6px 20px;
+      border-radius: 40px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(232, 168, 124, 0.1);
+    }
+    .hero-text p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 14px 0 28px;
+      font-weight: 300;
+    }
+
+    /* ===== ОБЩАЯ АВАТАРКА "МЫ" ===== */
+    .hero-avatar-we {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 24px 8px 8px;
+      border-radius: 60px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px) saturate(1.2);
+      border: 1px solid var(--border-glass);
+      transition: 0.3s ease;
+      margin: 16px 0 24px;
+      width: fit-content;
+    }
+
+    .hero-avatar-we:hover {
+      background: var(--surface-glass-hover);
+      transform: translateY(-3px);
+      border-color: rgba(232, 168, 124, 0.2);
+    }
+
+    .hero-avatar-we .dot-we {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid rgba(232, 168, 124, 0.3);
+    }
+
+    .hero-avatar-we .dot-we img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-avatar-we .info-we {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .hero-avatar-we .info-we small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 38px;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: none;
+      transition: 0.3s ease;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--terracotta));
+      color: white;
+      box-shadow: 0 8px 32px rgba(232, 168, 124, 0.2);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 48px rgba(232, 168, 124, 0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 248, 240, 0.06);
+      border-color: var(--amber);
+      transform: translateY(-3px);
+    }
+    .hero-visual {
+      flex: 1 1 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 14rem;
+      opacity: 0.5;
+      transition: 0.4s ease;
+    }
+    .hero-glass:hover .hero-visual {
+      opacity: 0.3;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 700px) {
+      .hero-glass { padding: 28px 24px; }
+      h1 { font-size: 2.8rem; }
+      h2 { font-size: 2.2rem; }
+      .hero { padding: 40px 0 30px; }
+      .container { padding: 0 16px 0 64px; }
+      .hero-visual { font-size: 3.5rem; }
+      .hero-avatar-we { padding: 6px 16px 6px 6px; }
+      .hero-avatar-we .dot-we { width: 42px; height: 42px; }
+    }
+
+    /* ===== СЕКЦИИ ===== */
+    section {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid rgba(255, 248, 240, 0.04);
+    }
+    section:last-child { border-bottom: none; }
+    .section-head { margin-bottom: 40px; }
+    .tag-sm {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      background: rgba(232, 168, 124, 0.08);
+      padding: 4px 16px;
+      border-radius: 40px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(232, 168, 124, 0.06);
+    }
+
+    /* ===== ОБЩИЕ КАРТОЧКИ ===== */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      border-radius: var(--radius);
+      padding: 28px 28px 32px;
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass);
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 30% 40%, rgba(255,255,255,0.03) 0%, transparent 60%),
+        repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(255,255,255,0.005) 3px, rgba(255,255,255,0.005) 6px);
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      background: var(--surface-glass-hover);
+      box-shadow: 0 16px 48px rgba(149, 243, 174, 0.096);
+      border-color: rgba(119, 244, 161, 0.2);
+    }
+
+    .badge {
+      font-size: 0.6rem;
+      font-weight: 500;
+      background: rgba(255, 248, 240, 0.04);
+      backdrop-filter: blur(4px);
+      padding: 4px 14px;
+      border-radius: 40px;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(255, 248, 240, 0.06);
+    }
+    .badge-amber { background: rgba(232, 168, 124, 0.15); color: var(--amber); border-color: rgba(232, 168, 124, 0.1); }
+    .badge-sage { background: rgba(122, 158, 138, 0.15); color: var(--sage-light); border-color: rgba(122, 158, 138, 0.1); }
+    .badge-terracotta { background: rgba(196, 122, 90, 0.15); color: var(--terracotta); border-color: rgba(196, 122, 90, 0.1); }
+    .list-check {
+      list-style: none;
+      margin-top: 12px;
+    }
+    .list-check li {
+      padding: 5px 0 5px 28px;
+      position: relative;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+    .list-check li::before {
+      content: "—";
+      position: absolute;
+      left: 4px;
+      color: var(--amber);
+      font-weight: 400;
+      opacity: 0.5;
+    }
+
+    /* ===== МЕНЮ ===== */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-day-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px) saturate(1.2);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px 20px;
+      border: 1px solid var(--border-glass);
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+    .menu-day-card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-glass-hover);
+      border-color: rgba(232, 168, 124, 0.2);
+      box-shadow: var(--shadow-glass-hover);
+    }
+    .menu-day-card .day-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.0rem;
+      font-weight: 600;
+      color: rgb(114, 234, 107);
+      opacity: 0.9;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .menu-day-card .day-name {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .menu-day-card .meal-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      padding: 3px 0;
+      font-weight: 300;
+    }
+    .menu-day-card .meal-row .meal-icon {
+      opacity: 0.6;
+      font-size: 0.6rem;
+      min-width: 16px;
+      text-align: center;
+    }
+    .menu-day-card .price-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      background: rgba(255,248,240,0.04);
+      padding: 2px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-glass);
+    }
+    .menu-day-card .day-icon {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 2rem;
+      opacity: 0.6;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ===== ТАБЛИЦЫ ===== */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass);
+      position: relative;
+    }
+    .table-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 70% 30%, rgba(255,255,255,0.02) 0%, transparent 50%),
+        repeating-linear-gradient(135deg, transparent, transparent 4px, rgba(255,255,255,0.005) 4px, rgba(255,255,255,0.005) 8px);
+      pointer-events: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+    th {
+      text-align: left;
+      padding: 16px 20px;
+      background: rgba(255, 248, 240, 0.115);
+      font-weight: 500;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(205, 209, 202, 0.667);
+      border-bottom: 1px solid var(--border-glass);
+    }
+    td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-glass);
+      color: var(--text-secondary);
+    }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text-primary); font-weight: 500; }
+
+    .goal-table td:first-child { font-weight: 500; color: var(--text-primary); }
+    .goal-table .highlight-cell { color: var(--amber); font-weight: 600; }
+    .portion-table .portion-icon { margin-right: 8px; font-size: 1rem; }
+
+    /* ===== ТРЕНИРОВКИ ===== */
+    .train-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .train-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px) saturate(1.2);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      border-radius: var(--radius-sm);
+      padding: 24px 24px 28px;
+      border: 1px solid var(--border-glass);
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .train-card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-glass-hover);
+      border-color: rgba(232, 168, 124, 0.15);
+      box-shadow: var(--shadow-glass-hover);
+    }
+    .train-card .train-icon {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .train-card .train-person {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .train-card .train-person small {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      display: block;
+      margin-top: -2px;
+    }
+    .train-card ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+    .train-card ul li {
+      padding: 4px 0 4px 24px;
+      position: relative;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+    .train-card ul li::before {
+      content: "—";
+      position: absolute;
+      left: 2px;
+      color: var(--amber);
+      opacity: 0.4;
+    }
+    .train-card .badge-train {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.6rem;
+      padding: 3px 14px;
+      border-radius: 20px;
+      background: rgba(232,168,124,0.08);
+      color: var(--amber);
+      border: 1px solid rgba(232,168,124,0.06);
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== ПРОГРЕСС ===== */
+    .progress-group {
+      margin: 12px 0 4px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .bar {
+      height: 4px;
+      background: rgba(255, 248, 240, 0.06);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: 4px;
+      width: 0;
+      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, var(--amber), var(--terracotta));
+    }
+    .bar.sage span { background: linear-gradient(90deg, var(--sage), var(--sage-dark)); }
+
+    /* ===== ДЕНЬ СЕГОДНЯ ===== */
+    .today-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      border: 1px solid var(--border-glass);
+      border-left: 6px solid var(--amber);
+      margin-bottom: 32px;
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .today-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 80% 20%, rgba(232, 168, 124, 0.04) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(255,255,255,0.005) 3px, rgba(255,255,255,0.005) 6px);
+      pointer-events: none;
+    }
+    .today-card:hover {
+      background: var(--surface-glass-hover);
+      border-color: rgba(232, 168, 124, 0.2);
+      box-shadow: var(--shadow-glass-hover);
+    }
+    .today-card h3 { font-size: 1.8rem; position: relative; z-index: 1; }
+    .today-card p { position: relative; z-index: 1; }
+
+    /* ===== ЗАМОРОЗКА ===== */
+    .freezer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 20px;
+    }
+    .freezer-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      border-radius: var(--radius-sm);
+      padding: 22px 20px 24px;
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass);
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .freezer-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 50% 30%, rgba(255,255,255,0.02) 0%, transparent 60%),
+        repeating-linear-gradient(135deg, transparent, transparent 4px, rgba(255,255,255,0.005) 4px, rgba(255,255,255,0.005) 8px);
+      pointer-events: none;
+    }
+    .freezer-card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-glass-hover);
+      border-color: rgba(232, 168, 124, 0.15);
+      box-shadow: var(--shadow-glass-hover);
+    }
+    .freezer-card .icon-lg {
+      font-size: 2.2rem;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--amber);
+      line-height: 1.2;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .freezer-card .meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* ===== ИТОГ ===== */
+    .summary-block {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      text-align: center;
+      border: 1px solid var(--border-glass);
+      position: relative;
+      overflow: hidden;
+    }
+    .summary-block::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 30% 70%, rgba(232, 168, 124, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 70% 30%, rgba(122, 158, 138, 0.04) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,0.005) 4px, rgba(255,255,255,0.005) 8px);
+      pointer-events: none;
+    }
+    .summary-block h2 { font-size: 2.6rem; position: relative; z-index: 1; }
+    .summary-block p {
+      max-width: 680px;
+      margin: 12px auto 0;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
+    }
+    .summary-block .accent-line {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--amber);
+      font-style: italic;
+      border-top: 1px solid var(--border-glass);
+      padding-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== ФУТЕР ===== */
+    footer {
+      padding: 48px 28px 28px;
+      background: rgba(13, 11, 10, 0.6);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-glass);
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    footer::before {
+      content: '✦';
+      position: absolute;
+      bottom: -30px;
+      right: -10px;
+      font-size: 14rem;
+      color: rgba(232, 168, 124, 0.03);
+      font-family: 'Cormorant Garamond', serif;
+      pointer-events: none;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .footer-col p, .footer-col a {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: block;
+      padding: 4px 0;
+      transition: 0.25s ease;
+    }
+    .footer-col a:hover { color: var(--amber); padding-left: 6px; }
+    .footer-col .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .footer-col .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-glass);
+      font-size: 1rem;
+      color: var(--text-secondary);
+      transition: 0.3s ease;
+      padding: 0;
+      background: transparent;
+    }
+    .footer-social a:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+      transform: translateY(-3px);
+      background: rgba(232, 168, 124, 0.06);
+      padding-left: 0;
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--border-glass);
+      margin-top: 32px;
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 1240px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-bottom span { color: var(--amber); }
+
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; } }
+    @media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; gap: 20px; } }
+
+    /* ===== АНИМАЦИИ ===== */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-scale { opacity: 0; transform: scale(0.95); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-left.in-view, .reveal-right.in-view, .reveal-scale.in-view { opacity: 1; transform: translateX(0) scale(1); }
+
+    .counter-bump { animation: bump 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.15); color: var(--amber); } 100% { transform: scale(1); } }
+
+    /* ===== ФОТО-ЗАГЛУШКИ ===== */
+    .photo-placeholder {
+      width: 100%;
+      height: 200px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-glass);
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 248, 240, 0.03);
+    }
+
+    .photo-placeholder .initials {
+      position: relative;
+      z-index: 1;
+      font-size: 3rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.3);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+
+    .photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .photo-img {
+      transform: scale(1.04);
+    }
+
+    .photo-placeholder.lina { background: linear-gradient(135deg, rgba(232, 168, 124, 0.3), rgba(196, 122, 90, 0.2)); }
+    .photo-placeholder.pasha { background: linear-gradient(135deg, rgba(122, 158, 138, 0.3), rgba(90, 126, 106, 0.2)); }
+    .photo-placeholder.small { height: 100px; font-size: 2.5rem; }
+    .photo-placeholder.small .initials { font-size: 2rem; }
+
+    /* ===== ДЕНЬ-АЙТЕМ ===== */
+    .day-item {
+      background: rgba(255, 248, 240, 0.03);
+      backdrop-filter: blur(4px);
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      border-left: 4px solid rgba(232, 168, 124, 0.15);
+      transition: 0.25s ease;
+      border: 1px solid var(--border-glass);
+      border-left-width: 4px;
+    }
+    .day-item:hover {
+      background: var(--surface-glass);
+      border-left-color: var(--amber);
+      box-shadow: var(--shadow-glass);
+    }
+    .day-item .day-tag {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+    }
+    .day-item .day-price {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* Читаемость текста в карточках с едой */
+    .food-emoji {
+      font-size: 1.2rem;
+      margin-right: 4px;
+      display: inline-block;
+    }
+    .food-emoji.lg { font-size: 1.8rem; }
+
+    @media print {
+      .nav-side { display: none; }
+      .container { padding: 0 20px; }
+      body { background: white; }
+      body::before { display: none; }
+      .card, .today-card, .table-wrap, .summary-block { box-shadow: none; border: 1px solid #ddd; background: white; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== БОКОВАЯ НАВИГАЦИЯ ===== -->
+  <nav class="nav-side">
+    <div class="logo-mini">✦</div>
+    <a href="#about" class="active"><span class="nav-icon">𖹭.ᐟ</span><span class="nav-label">О нас</span></a>
+    <a href="#goals"><span class="nav-icon">⊙</span><span class="nav-label">Цели</span></a>
+    <a href="#menu"><span class="nav-icon">𓃑</span><span class="nav-label">Меню</span></a>
+    <a href="#training"><span class="nav-icon">⚽︎</span><span class="nav-label">Тренировки</span></a>
+    <a href="#nutrition-tips"><span class="nav-icon">ⓘ</span><span class="nav-label">Рекомендации</span></a>
+    <a href="#freezer"><span class="nav-icon">𓐐𓎩</span><span class="nav-label">Завтраки</span></a>
+    <a href="#shopping"><span class="nav-icon">𖠩</span><span class="nav-label">Покупки</span></a>
+    <a href="#recipes"><span class="nav-icon">𓌉◯𓇋</span><span class="nav-label">Рецепты</span></a>
+    <a href="#progress"><span class="nav-icon">◔</span><span class="nav-label">Прогресс</span></a>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <div class="container">
+      <div class="hero-glass">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <span class="eyebrow">✦ Персональный план</span>
+            <h1>Рацион на месяц</h1>
+            <p>Сбалансированное питание для Лины и Паши на 30 дней. С учётом целей, бюджета и минимума готовки.</p>
+            
+            <!-- ===== ОДНА КАРТОЧКА "МЫ" ===== -->
+            <div class="hero-avatar-we">
+              <div class="dot-we">
+                <img src="photo_5390906821410756696_y (1).jpg" alt="Лина и Паша">
+              </div>
+              <div class="info-we">
+                <strong>Лина & Паша</strong>
+                <small>поддержание формы · набор массы</small>
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <a href="#about" class="btn btn-primary">Познакомиться</a>
+              <a href="#menu" class="btn btn-outline">Смотреть меню</a>
+            </div>
+          </div>
+          <div class="hero-visual">🥗</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+      <div class="section-head reveal">
+        <span class="tag-sm">Знакомство</span>
+        <h2>О нас</h2>
+        <p class="section-sub">°‧ 𓆝 𓆟 𓆞 ·｡ У каждого свои цели и своя активность — поэтому и подход разный.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card reveal-left">
+          <div class="photo-placeholder lina">
+            <img src="photo_5390906821410756762_y.jpg" alt="Лина" class="photo-img">
+          </div>
+          <h3>𓍢🌷͙֒ Лина</h3>
+          <div class="badge-list">
+            <span class="badge">160 см</span><span class="badge">51 кг</span><span class="badge">20 лет</span><span class="badge badge-sage">Работа из дома</span>
+          </div>
+          <ul class="list-check">
+            <li>Низкая активность, среднее телосложение</li>
+            <li>Цель: сохранить вес, подчеркнуть рельеф</li>
+            <li>Силовые тренировки 3× в неделю</li>
+          </ul>
+        </div>
+        <div class="card reveal-right">
+          <div class="photo-placeholder pasha">
+            <img src="photo_5390906821410756760_y.jpg" alt="Паша" class="photo-img">
+          </div>
+          <h3>🧸ྀི Паша</h3>
+          <div class="badge-list">
+            <span class="badge">175 см</span><span class="badge">61 кг</span><span class="badge">21 год</span><span class="badge badge-amber">Активная работа</span>
+          </div>
+          <ul class="list-check">
+            <li>Высокая подвижность, +600 ккал в день</li>
+            <li>Цель: набор массы до ≈70 кг</li>
+            <li>Худощавое телосложение</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GOALS ===== -->
+    <section id="goals">
+      <div class="section-head reveal">
+        <span class="tag-sm">План на день</span>
+        <h2>Цели питания</h2>
+        <p class="section-sub">Индивидуальные нормы калорий и БЖУ</p>
+      </div>
+      <div class="table-wrap reveal" style="margin-bottom: 28px;">
+        <table class="goal-table">
+          <tr>
+            <th></th>
+            <th><span class="emoji-icon"></span> Калории</th>
+            <th><span class="emoji-icon"></span> Белки</th>
+            <th><span class="emoji-icon"></span> Жиры</th>
+            <th><span class="emoji-icon"></span> Углеводы</th>
+          </tr>
+          <tr><td><strong>⋆˙⟡ Лина</strong></td><td class="highlight-cell">1750 ккал</td><td>100 г</td><td>60 г</td><td>200 г</td></tr>
+          <tr><td><strong>ᝰ.ᐟ Паша</strong></td><td style="color: rgb(135, 207, 212);">3000 ккал</td><td>145 г</td><td>90 г</td><td>410 г</td></tr>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3><span class="emoji-icon md">𓂃🪶</span> Прогресс</h3>
+          <div class="progress-group">
+            <div class="progress-label"><span>Поддержание Лины</span><span>72%</span></div>
+            <div class="bar"><span data-width="72%" style="width:0"></span></div>
+          </div>
+          <div class="progress-group">
+            <div class="progress-label"><span>Набор Паши</span><span>90%</span></div>
+            <div class="bar sage"><span data-width="90%" style="width:0"></span></div>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3><span class="emoji-icon md">🍽️</span> Предпочтения</h3>
+          <div class="badge-list">
+            <span class="badge">Без рыбы</span><span class="badge">Курица</span><span class="badge">Индейка</span>
+            <span class="badge">Говядина</span><span class="badge">Свинина</span>
+          </div>
+          <p style="margin-top: 12px; color: var(--text-secondary); font-size: 0.9rem; font-weight: 300;">Лина не любит апельсины, Паша — наоборот. Упор на простые продукты из обычных магазинов.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MENU ===== -->
+    <section id="menu">
+      <div class="section-head reveal">
+        <span class="tag-sm">Каждый день</span>
+        <h2>Меню на месяц</h2>
+        <p class="section-sub">Неделя повторяется 4 раза — меняются только размеры порций.</p>
+      </div>
+
+      <div class="today-card reveal-scale" id="todayMenu">
+        <h3><span class="emoji-icon md">🌻</span> День 1</h3>
+        <p style="font-size:1.1rem;margin:8px 0;"><span class="emoji-icon"></span> <strong>Завтрак:</strong> протеиновые блинчики с ягодами</p>
+        <p style="font-size:1.1rem;margin:4px 0;"><span class="emoji-icon"></span> <strong>Обед:</strong> куриный суп с овощами и зеленью</p>
+        <p style="font-size:1.1rem;margin:4px 0;"><span class="emoji-icon"></span> <strong>Ужин:</strong> гречка с курицей и салатом</p>
+        <button class="btn btn-outline" style="margin-top:12px;padding:8px 24px;font-size:0.8rem;display:flex;align-items:center;gap:8px;" onclick="changeDay()">
+          <span class="emoji-icon">｡𖦹°‧</span> Другой день
+        </button>
+      </div>
+
+      <h3 style="margin:28px 0 16px;font-size:1.4rem;">Неделя целиком</h3>
+      <div class="menu-grid">
+        <div class="menu-day-card reveal-left">
+          <div class="day-number">01</div>
+          <div class="day-name">Понедельник</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Блинчики</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Куриный суп</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Гречка + курица</div>
+          <span class="price-tag">~330 ₽</span>
+          <span class="day-icon">✦</span>
+        </div>
+        <div class="menu-day-card reveal-right">
+          <div class="day-number">02</div>
+          <div class="day-name">Вторник</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Сырники</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Борщ</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Булгур + курица</div>
+          <span class="price-tag">~340 ₽</span>
+          <span class="day-icon">✦</span>
+        </div>
+        <div class="menu-day-card reveal-left">
+          <div class="day-number">03</div>
+          <div class="day-name">Среда</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Конвертики</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Гречневый суп</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Пюре + котлеты</div>
+          <span class="price-tag">~350 ₽</span>
+          <span class="day-icon">✦</span>
+        </div>
+        <div class="menu-day-card reveal-right">
+          <div class="day-number">04</div>
+          <div class="day-name">Четверг</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Мини-пицца</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Куриный суп</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Рис + мясо</div>
+          <span class="price-tag">~320 ₽</span>
+          <span class="day-icon">✦</span>
+        </div>
+        <div class="menu-day-card reveal-left">
+          <div class="day-number">05</div>
+          <div class="day-name">Пятница</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Яичные маффины</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Тушёная капуста</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Чечевица + курица</div>
+          <span class="price-tag">~350 ₽</span>
+          <span class="day-icon">✦</span>
+        </div>
+        <div class="menu-day-card reveal-right">
+          <div class="day-number">06</div>
+          <div class="day-name">Суббота</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Мини-чизкейк</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Суп с фрикадельками</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Курица + овощи</div>
+          <span class="price-tag">~330 ₽</span>
+          <span class="day-icon">✦</span>
+        </div>
+        <div class="menu-day-card reveal-scale">
+          <div class="day-number">07</div>
+          <div class="day-name">Воскресенье</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Творожные рулеты</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Домашний плов</div>
+          <div class="meal-row"><span class="meal-icon">◌</span> Овощное рагу</div>
+          <span class="price-tag">~340 ₽</span>
+          <span class="day-icon">✦</span>
+        </div>
+      </div> 
+
+      <h3 style="margin:32px 0 12px;font-size:1.2rem;">Недели 2–4 — повтор</h3>
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="day-item"><span style="color: #7a9e8a;" class="day-tag">Дни 8–15</span> <span class="emoji-icon">⁺˚⋆｡°✩₊✩°｡⋆˚⁺</span><br> Завтраки: блинчики, сырники, конвертики <span class="emoji-icon"></span> <br>Обеды: борщ, куриный суп  <span class="emoji-icon"></span><br> Ужины: плов, булгур, гречка</div>
+        <div class="day-item"><span style="color: #7a9e8a;" class="day-tag">Дни 16–23</span> <span class="emoji-icon">°❀⋆.ೃ࿔*:･</span> <br>Завтраки: мини-пицца, маффины, чизкейк <span class="emoji-icon"></span><br> Обеды: щи, чечевичный суп <span class="emoji-icon"></span> <br>Ужины: тушёное мясо, рис</div>
+        <div class="day-item" style="grid-column:1/-1;"><span style="color: #7a9e8a;" class="day-tag">Дни 24–30 </span> <span class="emoji-icon">⋆｡ﾟ☁︎｡⋆｡ ﾟ☾ ﾟ｡⋆</span> Любые замороженные <span class="emoji-icon"></span> ｡Супы, рагу с бобовыми <span class="emoji-icon"></span> ｡Котлеты, запеканки, крупы</div>
+      </div>
+
+      <div class="card reveal" style="background:rgba(255,248,240,0.03);border-color:rgba(255,248,240,0.04);">
+        <h3><span class="emoji-icon md">⌗</span> РАЗМЕР ПОРЦИЙ</h3>
+        <div class="table-wrap" style="box-shadow:none;background:transparent;border:1px solid var(--border-glass);">
+          <table class="portion-table">
+            <tr><th></th><th style="font-size: 1.0rem; color:#ddd;">ЛИНА</th><th style="font-size: 1.0rem; color:#ddd;">ПАША</th></tr>
+            <tr><td><span class="portion-icon">🍗</span> Курица</td><td style="color:#d4885a;">120 г</td><td style="color:#70ddec;">220 г</td></tr>
+            <tr><td><span class="portion-icon">🌾</span> Крупа (готовая)</td><td style="color:#d4885a;">150 г</td><td style="color:#70ddec;">280 г</td></tr>
+            <tr><td><span class="portion-icon">🥬</span> Овощи</td><td style="color:#d4885a;">200 г</td><td style="color:#70ddec;">280 г</td></tr>
+            <tr><td><span class="portion-icon">🥛</span> Творог</td><td style="color:#d4885a;">180 г</td><td style="color:#70ddec;">300 г</td></tr>
+            <tr><td><span class="portion-icon">🥚</span> Яйца</td><td style="color:#d4885a;">2 шт</td><td style="color:#70ddec;">4 шт</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:24px;">
+        <div class="card reveal-left">
+          <h3><span class="emoji-icon md">🍏</span> Перекусы Лины</h3>
+          <ul class="list-check"><li>Яблоко, йогурт, творожок</li><li>Орехи 20–25 г, семена тыквы</li><li>Овощные палочки с хумусом</li></ul>
+        </div>
+        <div class="card reveal-right">
+          <h3><span class="emoji-icon md">🍌</span> Перекусы Паши</h3>
+          <ul class="list-check"><li>Бананы, апельсины</li><li>Орехи 50 г, арахисовая паста</li><li>Бутерброды с сыром, творог с ягодами</li></ul>
+        </div>
+      </div>
+      <p style="margin-top:12px;color:var(--text-muted);font-size:0.9rem;font-weight:300;">Перекусы не входят в основной бюджет 10 000 ₽.</p>
+    </section>
+
+    <!-- ===== TRAINING ===== -->
+    <section id="training">
+      <div class="section-head reveal">
+        <span class="tag-sm">Питание + спорт</span>
+        <h2>Тренировки</h2>
+        <p class="section-sub">Как совмещать еду и нагрузку.</p>
+      </div>
+      <div class="train-grid">
+        <div class="train-card reveal-left">
+          <span class="train-icon"><span class="emoji-icon xl">𓍢ִ໋🍃✧˚</span></span>
+          <div class="train-person">ЛИНА <small>поддержание формы</small></div>
+          <ul>
+            <li>Силовые 3× в неделю + кардио 15–20 мин</li>
+            <li>До тренировки: банан или яблоко</li>
+            <li>После: курица + рис</li>
+            <li>Не ниже 1600 ккал, вода 1,8–2 л</li>
+          </ul>
+          <span class="badge-train">3 тренировки / нед</span>
+        </div>
+        <div class="train-card reveal-right">
+          <span class="train-icon"><span class="emoji-icon xl">🧸ྀི</span></span>
+          <div class="train-person">ПАША <small>набор массы</small></div>
+          <ul>
+            <li>Высокая активность — не пропускать приёмы</li>
+            <li>До: овсянка, банан</li>
+            <li>После: курица + гречка</li>
+            <li>Доп. приём вечером, не бояться углеводов</li>
+          </ul>
+          <span class="badge-train">4 тренировки / нед</span>
+        </div>
+        <div class="train-card reveal-scale">
+          <span class="train-icon"><span class="emoji-icon xl">‧₊˚🍀</span></span>
+          <div class="train-person">СОВЕТЫ <small>для обоих</small></div>
+          <ul>
+            <li>Вода: Лина 1,8–2 л · Паша 2,5–3 л</li>
+            <li>Сон: 7,5–8 часов</li>
+            <li>Не есть за 1,5 ч до тренировки</li>
+            <li>Белок в течение 1 ч после</li>
+          </ul>
+          <span class="badge-train">Режим — ключ к успеху</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NUTRITION TIPS ===== -->
+    <section id="nutrition-tips">
+      <div class="section-head reveal">
+        <span class="tag-sm">Советы нутрициолога</span>
+        <h2>Рекомендации</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card reveal-left">
+          <span class="emoji-icon lg">♒︎</span>
+          <h3 style="color: rgb(114, 234, 107)">ВОДНЫЙ РЕЖИМ</h3>
+          <ul class="list-check"><li>Лина: 1,8–2 л</li><li>Паша: 2,5–3 л</li><li>Пить за 30 мин до еды</li></ul>
+        </div>
+        <div class="card reveal-scale">
+          <span class="emoji-icon lg">𓆟</span>
+          <h3 style="color: rgb(114, 234, 107)">ОМЕГА-3</h3>
+          <ul class="list-check"><li>Лина: 1 ст.л. масла</li><li>Паша: 1,5 ст.л.</li><li>Грецкие орехи, чиа</li></ul>
+        </div>
+        <div class="card reveal-right">
+          <span class="emoji-icon lg">⛨</span>
+          <h3 style="color: rgb(114, 234, 107)">АНАЛИЗЫ</h3>
+          <ul class="list-check"><li>Витамин D, ферритин</li><li>ТТГ, общий анализ</li><li>Раз в 3–6 месяцев</li></ul>
+        </div>
+        <div class="card reveal-left">
+          <span class="emoji-icon lg">♀</span>
+          <h3 style="color: rgb(114, 234, 107)">ДЛЯ ЛИНЫ</h3>
+          <ul class="list-check"><li>Контроль железа</li><li>Печень 1× в неделю</li><li>Не ниже 1600 ккал</li></ul>
+        </div>
+        <div class="card reveal-scale">
+          <span class="emoji-icon lg">♂</span>
+          <h3 style="color: rgb(114, 234, 107)">ДЛЯ ПАШИ</h3>
+          <ul class="list-check"><li>Есть каждые 3–4 ч</li><li>Сложные углеводы</li><li>Не набирать >500 г/нед</li></ul>
+        </div>
+        <div class="card reveal-right">
+          <span class="emoji-icon lg">☢</span>
+          <h3 style="color: rgba(121, 231, 224, 0.921)">ТРЕВОЖНЫЕ СИГНАЛЫ</h3>
+          <ul class="list-check"><li>Усталость, головокружение</li><li>Набор >1 кг/нед</li><li>Выпадение волос</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FREEZER ===== -->
+    <section id="freezer">
+      <div class="section-head reveal">
+        <span class="tag-sm">Готовим раз в 2 недели</span>
+        <h2>Завтраки для заморозки</h2>
+        <p class="section-sub">7 вариантов, которые можно приготовить заранее и разогревать каждое утро.</p>
+      </div>
+      <div class="freezer-grid">
+        <div class="freezer-card reveal-left"><span class="icon-lg">❄️</span><h3>Протеиновые блинчики</h3><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">овсянка, творог, яйца</p><div class="meta">30 мин → 15 шт</div></div>
+        <div class="freezer-card reveal-scale"><span class="icon-lg">❄️</span><h3>Сырники</h3><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">творог, яйца, мука</p><div class="meta">40 мин → 20–25 шт</div></div>
+        <div class="freezer-card reveal-right"><span class="icon-lg">❄️</span><h3>Конвертики из лаваша</h3><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">лаваш, ветчина, сыр</p><div class="meta">20 мин → 12 шт</div></div>
+        <div class="freezer-card reveal-left"><span class="icon-lg">❄️</span><h3>Мини-пицца</h3><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">лаваш, соус, сыр, начинка</p><div class="meta">25 мин → 10 шт</div></div>
+        <div class="freezer-card reveal-scale"><span class="icon-lg">❄️</span><h3>Яичные маффины</h3><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">яйца, курица, овощи, сыр</p><div class="meta">25 мин → 12 шт</div></div>
+        <div class="freezer-card reveal-right"><span class="icon-lg">❄️</span><h3>Мини-чизкейк</h3><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">творожный сыр, яйца, печенье</p><div class="meta">45 мин → 12 шт</div></div>
+        <div class="freezer-card reveal-scale"><span class="icon-lg">❄️</span><h3>Творожные рулеты</h3><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">лаваш, творог, зелень</p><div class="meta">15 мин → 12 шт</div></div>
+      </div>
+    </section>
+
+    <!-- ===== SHOPPING ===== -->
+    <section id="shopping">
+      <div class="section-head reveal">
+        <span class="tag-sm">Бюджет</span>
+        <h2>Покупки на месяц</h2>
+        <p class="section-sub">Стоимость ориентировочная. В бюджет входят основные продукты.</p>
+      </div>
+      <div class="table-wrap reveal" style="margin-bottom:28px;">
+        <table>
+          <tr><th>Категория</th><th>Сумма</th></tr>
+          <tr><td><span class="food-emoji">🍗</span> Мясо и птица</td><td>2500 ₽</td></tr>
+          <tr><td><span class="food-emoji">🌾</span> Крупы, бобовые, макароны</td><td>1200 ₽</td></tr>
+          <tr><td><span class="food-emoji">🥬</span> Овощи и зелень</td><td>2200 ₽</td></tr>
+          <tr><td><span class="food-emoji">🥛</span> Молочные продукты</td><td>1500 ₽</td></tr>
+          <tr><td><span class="food-emoji">🥚</span> Яйца</td><td>450 ₽</td></tr>
+          <tr><td><span class="food-emoji">🫒</span> Полезные жиры</td><td>700 ₽</td></tr>
+          <tr><td><span class="food-emoji">🫓</span> Лаваш, печенье, прочее</td><td>1450 ₽</td></tr>
+          <tr><td><strong>💰 Итого</strong></td><td><strong>10 000 ₽</strong></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== RECIPES ===== -->
+    <section id="recipes">
+      <div class="section-head reveal">
+        <span class="tag-sm">Кулинарная книга</span>
+        <h2>Рецепты</h2>
+        <p class="section-sub">Самые часто используемые блюда месяца.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <button class="btn btn-outline" style="padding:6px 18px;font-size:0.8rem;" onclick="filterRecipes('all')">Все</button>
+        <button class="btn btn-outline" style="padding:6px 18px;font-size:0.8rem;" onclick="filterRecipes('breakfast')">🍳 Завтраки</button>
+        <button class="btn btn-outline" style="padding:6px 18px;font-size:0.8rem;" onclick="filterRecipes('lunch')">🍲 Обеды</button>
+        <button class="btn btn-outline" style="padding:6px 18px;font-size:0.8rem;" onclick="filterRecipes('dinner')">🍛 Ужины</button>
+        <button class="btn btn-outline" style="padding:6px 18px;font-size:0.8rem;" onclick="filterRecipes('freezer')">❄️ Заморозка</button>
+      </div>
+      <div id="recipeGrid" class="grid-3">
+        <div class="card recipe-card breakfast freezer"><span class="badge">❄️</span><span class="food-emoji lg">🥞</span><h4>Протеиновые блинчики</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">овсянка, творог, яйца</p></div>
+        <div class="card recipe-card breakfast freezer"><span class="badge">❄️</span><span class="food-emoji lg">🧀</span><h4>Сырники</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">творог, яйца, мука</p></div>
+        <div class="card recipe-card breakfast freezer"><span class="badge">❄️</span><span class="food-emoji lg">🌯</span><h4>Конвертики из лаваша</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">лаваш, ветчина, сыр</p></div>
+        <div class="card recipe-card breakfast freezer"><span class="badge">❄️</span><span class="food-emoji lg">🍕</span><h4>Мини-пицца</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">лаваш, соус, сыр, начинка</p></div>
+        <div class="card recipe-card breakfast freezer"><span class="badge">❄️</span><span class="food-emoji lg">🧁</span><h4>Яичные маффины</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">яйца, курица, овощи, сыр</p></div>
+        <div class="card recipe-card breakfast freezer"><span class="badge">❄️</span><span class="food-emoji lg">🍰</span><h4>Мини-чизкейк</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">творожный сыр, яйца, печенье</p></div>
+        <div class="card recipe-card breakfast freezer"><span class="badge">❄️</span><span class="food-emoji lg">🌿</span><h4>Творожные рулеты</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">лаваш, творог, зелень</p></div>
+        <div class="card recipe-card lunch"><span class="badge">🍲</span><span class="food-emoji lg">🥘</span><h4>Плов</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">рис, курица, морковь, лук</p></div>
+        <div class="card recipe-card lunch"><span class="badge">🍲</span><span class="food-emoji lg">🥣</span><h4>Куриный суп</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">курица, картофель, морковь</p></div>
+        <div class="card recipe-card lunch"><span class="badge">🍲</span><span class="food-emoji lg">🥗</span><h4>Овощное рагу</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">картофель, капуста, фасоль</p></div>
+        <div class="card recipe-card lunch"><span class="badge">🍲</span><span class="food-emoji lg">🍲</span><h4>Чечевичный суп</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">чечевица, овощи, зелень</p></div>
+        <div class="card recipe-card dinner"><span class="badge">🍛</span><span class="food-emoji lg">🍗</span><h4>Курица с гречкой</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">курица, гречка, лук, морковь</p></div>
+        <div class="card recipe-card dinner"><span class="badge">🍛</span><span class="food-emoji lg">🍝</span><h4>Паста с курицей</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">курица, макароны, томаты</p></div>
+        <div class="card recipe-card dinner"><span class="badge">🍛</span><span class="food-emoji lg">🥩</span><h4>Тефтели с рисом</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">фарш, рис, лук</p></div>
+        <div class="card recipe-card dinner"><span class="badge">🍛</span><span class="food-emoji lg">🥔</span><h4>Тушёная картошка</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">картофель, мясо, лук</p></div>
+        <div class="card recipe-card dinner"><span class="badge">🍛</span><span class="food-emoji lg">🍛</span><h4>Булгур с курицей</h4><p style="font-size:0.85rem;color:var(--text-secondary);font-weight:300;">курица, булгур, овощи</p></div>
+      </div>
+    </section>
+
+    <!-- ===== PROGRESS ===== -->
+    <section id="progress">
+      <div class="section-head reveal">
+        <span class="tag-sm">Отслеживание</span>
+        <h2>Прогресс питания</h2>
+        <p class="section-sub">Отмечайте приготовленные блюда и следите за целью.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal-scale">
+          <span class="emoji-icon lg">🍵</span>
+          <h3 id="counterDisplay" style="font-size:3.2rem;margin:0;">0</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);font-weight:300;">приготовлено блюд</p>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="btn btn-primary" style="padding:6px 20px;font-size:0.8rem;" onclick="markCooked()">Отметить</button>
+            <button class="btn btn-outline" style="padding:6px 20px;font-size:0.8rem;" onclick="resetCounter()">Сброс</button>
+          </div>
+        </div>
+        <div class="card reveal-scale">
+          <span class="emoji-icon lg">📋</span>
+          <h3 style="font-size:3.2rem;margin:0;">90</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);font-weight:300;">завтраков, обедов, ужинов</p>
+        </div>
+        <div class="card reveal-scale">
+          <span class="emoji-icon lg">💲</span>
+          <h3 style="font-size:3.2rem;margin:0;">10 000 ₽</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);font-weight:300;">плановый бюджет</p>
+        </div>
+      </div>
+      <div class="card reveal" style="margin-top:24px;">
+        <h3><span class="emoji-icon md">────۶ৎ────</span> Чек-лист покупок <span class="emoji-icon md">────۶ৎ────</span></h3>
+        <div id="shoppingList" style="display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:8px;">
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;font-weight:300;color:var(--text-secondary);cursor:pointer;"><input type="checkbox" data-item="1" style="width:16px;height:16px;accent-color:var(--amber);"> <span class="food-emoji">🍗</span> Куриное филе 2 кг</label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;font-weight:300;color:var(--text-secondary);cursor:pointer;"><input type="checkbox" data-item="2" style="width:16px;height:16px;accent-color:var(--amber);"> <span class="food-emoji">🥚</span> Яйца 20 шт</label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;font-weight:300;color:var(--text-secondary);cursor:pointer;"><input type="checkbox" data-item="3" style="width:16px;height:16px;accent-color:var(--amber);"> <span class="food-emoji">🥔</span> Картофель 3 кг</label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;font-weight:300;color:var(--text-secondary);cursor:pointer;"><input type="checkbox" data-item="4" style="width:16px;height:16px;accent-color:var(--amber);"> <span class="food-emoji">🥬</span> Овощи и зелень</label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;font-weight:300;color:var(--text-secondary);cursor:pointer;"><input type="checkbox" data-item="5" style="width:16px;height:16px;accent-color:var(--amber);"> <span class="food-emoji">🥛</span> Молочные продукты</label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;font-weight:300;color:var(--text-secondary);cursor:pointer;"><input type="checkbox" data-item="6" style="width:16px;height:16px;accent-color:var(--amber);"> <span class="food-emoji">🌾</span> Крупы и бобовые</label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;font-weight:300;color:var(--text-secondary);cursor:pointer;"><input type="checkbox" data-item="7" style="width:16px;height:16px;accent-color:var(--amber);"> <span class="food-emoji">🫓</span> Лаваш, печенье</label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;font-weight:300;color:var(--text-secondary);cursor:pointer;"><input type="checkbox" data-item="8" style="width:16px;height:16px;accent-color:var(--amber);"> <span class="food-emoji">🫒</span> Льняное масло, орехи</label>
+        </div>
+        <button class="btn btn-outline" style="margin-top:16px;padding:6px 20px;font-size:0.8rem;" onclick="resetChecklist()">Сбросить чек-лист</button>
+      </div>
+    </section>
+
+    <!-- ===== SUMMARY ===== -->
+    <section>
+      <div class="summary-block reveal-scale">
+        <h2>𓌉◯𓇋 Итог</h2>
+        <p>Этот рацион построен так, чтобы готовить немного, питаться разнообразно и не выходить за рамки бюджета. Лина получает достаточно белка для поддержания формы, Паша — необходимый профицит для набора массы. Продукты доступные, завтраки можно замораживать — экономия времени и сил.</p>
+        <div class="accent-line">✦ Завтраки раз в 2 недели — и каждый день начинается легко ✦</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="brand">Рацион на месяц</div>
+        <div class="brand-sub">Для Лины и Паши на 30 дней</div>
+        <p style="margin-top:6px;font-size:0.8rem;opacity:0.4;">Бюджет: до 10 000 ₽</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">◈</a>
+          <a href="#" aria-label="Telegram">◈</a>
+          <a href="#" aria-label="WhatsApp">◈</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Разделы</h4>
+        <a href="#about">О нас</a>
+        <a href="#menu">Меню</a>
+        <a href="#recipes">Рецепты</a>
+        <a href="#freezer">Завтраки</a>
+        <a href="#shopping">Покупки</a>
+      </div>
+      <div class="footer-col">
+        <h4>Полезное</h4>
+        <a href="#nutrition-tips">Советы</a>
+        <a href="#training">Тренировки</a>
+        <a href="#progress">Прогресс</a>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <p>lina.pasha@example.com</p>
+        <p>+7 (929) 782-48-88</p>
+        <p style="font-size:0.8rem;opacity:0.3;margin-top:4px;">Ежедневно с 8:00 до 22:00</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Рацион на месяц. Сделано с <span>✦</span> для здорового питания.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // ===== COUNTER =====
+      let count = parseInt(localStorage.getItem('cookedCount')) || 0;
+      const display = document.getElementById('counterDisplay');
+      display.textContent = count;
+
+      window.markCooked = function() {
+        count++;
+        display.textContent = count;
+        localStorage.setItem('cookedCount', count);
+        display.classList.remove('counter-bump');
+        void display.offsetWidth;
+        display.classList.add('counter-bump');
+      };
+
+      window.resetCounter = function() {
+        if (confirm('Сбросить счётчик?')) {
+          count = 0;
+          display.textContent = '0';
+          localStorage.setItem('cookedCount', '0');
+          display.classList.remove('counter-bump');
+          void display.offsetWidth;
+          display.classList.add('counter-bump');
+        }
+      };
+
+      // ===== CHECKLIST =====
+      function saveChecklist() {
+        const items = document.querySelectorAll('#shoppingList input[type="checkbox"]');
+        const state = [];
+        items.forEach(cb => state.push(cb.checked));
+        localStorage.setItem('shoppingList', JSON.stringify(state));
+      }
+
+      function loadChecklist() {
+        const saved = localStorage.getItem('shoppingList');
+        if (saved) {
+          const state = JSON.parse(saved);
+          const items = document.querySelectorAll('#shoppingList input[type="checkbox"]');
+          items.forEach((cb, i) => { if (state[i] !== undefined) cb.checked = state[i]; });
+        }
+      }
+      loadChecklist();
+      document.querySelectorAll('#shoppingList input[type="checkbox"]').forEach(cb => cb.addEventListener('change', saveChecklist));
+      window.resetChecklist = function() {
+        document.querySelectorAll('#shoppingList input[type="checkbox"]').forEach(cb => cb.checked = false);
+        saveChecklist();
+      };
+
+      // ===== TODAY MENU =====
+      const menus = [
+        {day:1, b:'протеиновые блинчики с ягодами', l:'куриный суп с овощами и зеленью', d:'гречка с курицей и салатом'},
+        {day:2, b:'сырники со сметаной и ягодами', l:'борщ со сметаной и зеленью', d:'булгур с тушёной курицей'},
+        {day:3, b:'конвертики из лаваша с ветчиной и сыром', l:'гречневый суп с мясом', d:'пюре и котлеты с салатом'},
+        {day:4, b:'мини-пицца на лаваше', l:'куриный суп с зеленью', d:'рис с овощами и мясом'},
+        {day:5, b:'яичные маффины с курицей', l:'тушёная капуста с мясом', d:'чечевица с курицей и овощами'},
+        {day:6, b:'мини-чизкейк с ягодами', l:'суп с фрикадельками', d:'курица с овощами в духовке + гречка'},
+        {day:7, b:'творожные рулеты в лаваше', l:'домашний плов с зеленью', d:'овощное рагу с бобовыми'}
+      ];
+
+      window.changeDay = function() {
+        const r = menus[Math.floor(Math.random() * menus.length)];
+        const el = document.getElementById('todayMenu');
+        if (el) {
+          el.innerHTML = `<h3><span class="emoji-icon md">🌻</span> День ${r.day}</h3>
+            <p style="font-size:1.1rem;margin:8px 0;"></span> <strong>Завтрак:</strong> ${r.b}</p>
+            <p style="font-size:1.1rem;margin:4px 0;"> <strong>Обед:</strong> ${r.l}</p>
+            <p style="font-size:1.1rem;margin:4px 0;"> <strong>Ужин:</strong> ${r.d}</p>
+            <button class="btn btn-outline" style="margin-top:12px;padding:8px 24px;font-size:0.8rem;display:flex;align-items:center;gap:8px;" onclick="changeDay()"><span class="emoji-icon">｡𖦹°‧</span> Другой день</button>`;
+        }
+      };
+
+      // ===== FILTER RECIPES =====
+      window.filterRecipes = function(type) {
+        document.querySelectorAll('.recipe-card').forEach(el => {
+          if (type === 'all') { el.style.display = 'block'; return; }
+          el.style.display = el.classList.contains(type) ? 'block' : 'none';
+        });
+      };
+
+      // ===== SCROLL REVEAL =====
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            entry.target.querySelectorAll('.bar span').forEach(bar => {
+              bar.style.width = bar.getAttribute('data-width') || bar.style.width;
+            });
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => observer.observe(el));
+
+      // ===== ACTIVE NAV LINK =====
+      const navLinks = document.querySelectorAll('.nav-side a');
+      const sections = document.querySelectorAll('section[id]');
+
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 120;
+          if (pageYOffset >= sectionTop) {
+            current = section.getAttribute('id');
+          }
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
