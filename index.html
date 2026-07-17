@@ -1091,12 +1091,110 @@
     }
     .food-emoji.lg { font-size: 1.8rem; }
 
+    /* ===== ЧЕК-ЛИСТ ПОКУПОК ===== */
+    .checklist-section {
+      padding: 20px 0 40px;
+    }
+    .checklist-section .section-head {
+      margin-bottom: 30px;
+    }
+    .checklist-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass);
+      overflow: hidden;
+    }
+    .checklist-table th {
+      text-align: left;
+      padding: 14px 18px;
+      background: rgba(255, 248, 240, 0.08);
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--amber);
+      border-bottom: 2px solid var(--border-glass);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.05em;
+    }
+    .checklist-table td {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-glass);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+    .checklist-table tr:last-child td {
+      border-bottom: none;
+    }
+    .checklist-table tr:hover td {
+      background: rgba(255, 248, 240, 0.03);
+    }
+    .checklist-table .category-header td {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: rgba(255, 248, 240, 0.05);
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+    }
+    .checklist-table .category-header td:first-child {
+      border-left: 3px solid var(--amber);
+    }
+    .checklist-table .check-col {
+      width: 40px;
+      text-align: center;
+    }
+    .checklist-table .check-col input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+    .checklist-table .product-name {
+      color: var(--text-primary);
+      font-weight: 400;
+    }
+    .checklist-table .product-qty {
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+    .checklist-table .product-note {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 300;
+    }
+
+    .checklist-wrap {
+      overflow-x: auto;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 700px) {
+      .checklist-table {
+        font-size: 0.8rem;
+      }
+      .checklist-table th,
+      .checklist-table td {
+        padding: 10px 12px;
+      }
+      .checklist-table .product-note {
+        font-size: 0.7rem;
+      }
+    }
+
     @media print {
       .nav-side { display: none; }
       .container { padding: 0 20px; }
       body { background: white; }
       body::before { display: none; }
       .card, .today-card, .table-wrap, .summary-block { box-shadow: none; border: 1px solid #ddd; background: white; }
+      .checklist-table { box-shadow: none; border: 1px solid #ddd; }
+      .checklist-table tr:hover td { background: transparent; }
+      .checklist-table .check-col input[type="checkbox"] { accent-color: #000; }
     }
   </style>
 </head>
@@ -1562,6 +1660,121 @@
       </div>
     </section>
 
+    <!-- ===== ЧЕК-ЛИСТ ПОКУПОК ===== -->
+    <section class="checklist-section" id="checklist">
+      <div class="section-head reveal">
+        <span class="tag-sm">🛒 Список покупок</span>
+        <h2>Чек-лист продуктов</h2>
+        <p class="section-sub">Отмечайте купленные продукты. Список рассчитан на месяц (30 дней).</p>
+      </div>
+
+      <div class="checklist-wrap reveal">
+        <table class="checklist-table">
+          <thead>
+            <tr>
+              <th class="check-col">✅</th>
+              <th>Продукт</th>
+              <th>Количество</th>
+              <th>Примечание</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- ===== МЯСО И ПТИЦА ===== -->
+            <tr class="category-header"><td colspan="4">🍗 МЯСО И ПТИЦА</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Куриное филе (грудка)</td><td class="product-qty">8 кг</td><td class="product-note">Основное мясо</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Куриный фарш</td><td class="product-qty">3 кг</td><td class="product-note">Для котлет, тефтелей</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Куриная печень</td><td class="product-qty">1 кг</td><td class="product-note">Для Лины (железо)</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Филе индейки</td><td class="product-qty">1 кг</td><td class="product-note">Для разнообразия</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Говяжий фарш</td><td class="product-qty">1,5 кг</td><td class="product-note">Для тефтелей</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Свинина нежирная</td><td class="product-qty">1 кг</td><td class="product-note">Для тушения</td></tr>
+
+            <!-- ===== КРУПЫ, БОБОВЫЕ, МАКАРОНЫ ===== -->
+            <tr class="category-header"><td colspan="4">🌾 КРУПЫ, БОБОВЫЕ, МАКАРОНЫ</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Гречка</td><td class="product-qty">4 кг</td><td class="product-note">Основная крупа</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Рис</td><td class="product-qty">3 кг</td><td class="product-note">Для плова, гарниров</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Овсянка (хлопья)</td><td class="product-qty">2,5 кг</td><td class="product-note">Для завтраков</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Булгур</td><td class="product-qty">2 кг</td><td class="product-note">Для гарниров</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Чечевица (красная)</td><td class="product-qty">2 кг</td><td class="product-note">Для супов, рагу</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Макароны (твёрдые сорта)</td><td class="product-qty">1,5 кг</td><td class="product-note">Для пасты</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Мука пшеничная</td><td class="product-qty">1 кг</td><td class="product-note">Для сырников, блинчиков</td></tr>
+
+            <!-- ===== ОВОЩИ И ЗЕЛЕНЬ ===== -->
+            <tr class="category-header"><td colspan="4">🥔 ОВОЩИ И ЗЕЛЕНЬ</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Картофель</td><td class="product-qty">6 кг</td><td class="product-note">Для супов, пюре</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Лук репчатый</td><td class="product-qty">3 кг</td><td class="product-note">Для всех блюд</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Морковь</td><td class="product-qty">3 кг</td><td class="product-note">Для супов, рагу</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Капуста белокочанная</td><td class="product-qty">5 кг</td><td class="product-note">Для борща, рагу</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Свекла</td><td class="product-qty">1,5 кг</td><td class="product-note">Для борща</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Помидоры (свежие)</td><td class="product-qty">2 кг</td><td class="product-note">Для салатов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Огурцы (свежие)</td><td class="product-qty">1,5 кг</td><td class="product-note">Для салатов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Перец болгарский</td><td class="product-qty">1 кг</td><td class="product-note">Для рагу</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Кабачки</td><td class="product-qty">1 кг</td><td class="product-note">Для рагу</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Чеснок</td><td class="product-qty">3 головки</td><td class="product-note">Для аромата</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Зелень (укроп, петрушка)</td><td class="product-qty">2 кг (пучками)</td><td class="product-note">Для супов, салатов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Зелёный лук</td><td class="product-qty">2 пучка</td><td class="product-note">Для салатов</td></tr>
+
+            <!-- ===== МОЛОЧНЫЕ ПРОДУКТЫ И ЯЙЦА ===== -->
+            <tr class="category-header"><td colspan="4">🥛 МОЛОЧНЫЕ ПРОДУКТЫ И ЯЙЦА</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Творог (5–9%)</td><td class="product-qty">5 кг</td><td class="product-note">Для завтраков</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Молоко (2,5–3,2%)</td><td class="product-qty">10 л</td><td class="product-note">Для каш, блинчиков</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Кефир</td><td class="product-qty">4 л</td><td class="product-note">Для питья, блинов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Сметана (15–20%)</td><td class="product-qty">1 кг</td><td class="product-note">Для супов, творога</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Сыр твёрдый</td><td class="product-qty">0,8 кг</td><td class="product-note">Для бутербродов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Масло сливочное</td><td class="product-qty">500 г</td><td class="product-note">Для жарки, каш</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Яйца куриные</td><td class="product-qty">60 шт (5 дес.)</td><td class="product-note">Для всего</td></tr>
+
+            <!-- ===== ПОЛЕЗНЫЕ ЖИРЫ И ОРЕХИ ===== -->
+            <tr class="category-header"><td colspan="4">🧈 ПОЛЕЗНЫЕ ЖИРЫ И ОРЕХИ</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Масло льняное</td><td class="product-qty">1 л</td><td class="product-note">Омега-3</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Масло оливковое</td><td class="product-qty">0,5 л</td><td class="product-note">Для салатов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Масло подсолнечное</td><td class="product-qty">1 л</td><td class="product-note">Для жарки</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Грецкие орехи</td><td class="product-qty">1 кг</td><td class="product-note">Для перекусов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Семена тыквы</td><td class="product-qty">0,5 кг</td><td class="product-note">Для перекусов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Семена чиа</td><td class="product-qty">200 г</td><td class="product-note">Для омега-3</td></tr>
+
+            <!-- ===== ХЛЕБ И ВЫПЕЧКА ===== -->
+            <tr class="category-header"><td colspan="4">🫓 ХЛЕБ И ВЫПЕЧКА</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Лаваш тонкий</td><td class="product-qty">10 шт (упак.)</td><td class="product-note">Для конвертиков</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Хлеб ржаной</td><td class="product-qty">5 буханок</td><td class="product-note">Для бутербродов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Печенье галетное</td><td class="product-qty">1 кг</td><td class="product-note">Для чизкейка</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Панировочные сухари</td><td class="product-qty">1 пачка</td><td class="product-note">Для котлет</td></tr>
+
+            <!-- ===== ФРУКТЫ И ЯГОДЫ ===== -->
+            <tr class="category-header"><td colspan="4">🍎 ФРУКТЫ И ЯГОДЫ</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Яблоки</td><td class="product-qty">4 кг</td><td class="product-note">Для перекусов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Бананы</td><td class="product-qty">3 кг</td><td class="product-note">Для перекусов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Апельсины</td><td class="product-qty">2 кг</td><td class="product-note">Для Паши</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Ягоды замороженные</td><td class="product-qty">1,5 кг</td><td class="product-note">Для блинчиков</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Курага / изюм</td><td class="product-qty">300 г</td><td class="product-note">Для творога</td></tr>
+
+            <!-- ===== СПЕЦИИ, СОУСЫ, ПРОЧЕЕ ===== -->
+            <tr class="category-header"><td colspan="4">🧂 СПЕЦИИ, СОУСЫ, ПРОЧЕЕ</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Соль</td><td class="product-qty">1 пачка</td><td class="product-note">—</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Перец чёрный</td><td class="product-qty">1 пачка</td><td class="product-note">—</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Лавровый лист</td><td class="product-qty">1 пачка</td><td class="product-note">Для супов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Приправа для курицы</td><td class="product-qty">2 пачки</td><td class="product-note">Для мяса</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Томатная паста</td><td class="product-qty">3 банки</td><td class="product-note">Для соусов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Уксус (9%)</td><td class="product-qty">1 бутылка</td><td class="product-note">Для салатов</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Разрыхлитель</td><td class="product-qty">2 пачки</td><td class="product-note">Для блинчиков</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Ванильный сахар</td><td class="product-qty">1 пачка</td><td class="product-note">Для выпечки</td></tr>
+            <tr><td class="check-col"><input type="checkbox"></td><td class="product-name">Корица</td><td class="product-qty">1 пачка</td><td class="product-note">Для творога</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card reveal" style="margin-top:20px;">
+        <h3><span class="emoji-icon md">💡</span> Советы по покупкам</h3>
+        <ul class="list-check">
+          <li>Мясо лучше брать сразу на месяц и замораживать порционно</li>
+          <li>Крупы можно купить в больших упаковках — так экономнее</li>
+          <li>Овощи выбирайте сезонные: зимой капуста, морковь, свёкла самые дешёвые</li>
+          <li>Зелень покупайте свежую каждую неделю</li>
+          <li>Творог берите средней жирности (5–9%)</li>
+          <li>Льняное масло храните в холодильнике</li>
+        </ul>
+      </div>
+    </section>
+
   </div>
 
   <!-- ===== FOOTER ===== -->
@@ -1584,6 +1797,7 @@
         <a href="#recipes">Рецепты</a>
         <a href="#freezer">Завтраки</a>
         <a href="#shopping">Покупки</a>
+        <a href="#checklist">Чек-лист</a>
       </div>
       <div class="footer-col">
         <h4>Полезное</h4>
